@@ -61,3 +61,34 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   z-index:1;
   border-radius:4px;
 }
+.frame-card {
+  width: 100%;
+  text-align: left;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(80, 60, 40, 0.15);
+  background: #fffaf3;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.frame-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.frame-card p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.frame-card:hover {
+  transform: translateY(-3px);
+}
+
+.frame-card.selected {
+  transform: translateY(-3px);
+}

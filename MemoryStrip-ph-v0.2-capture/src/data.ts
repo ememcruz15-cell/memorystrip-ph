@@ -15,3 +15,20 @@ export const themes = [
   { name: 'Vintage Film', description: 'Muted color and old-photo charm.', colors: 'from-[#d1c8ab] via-[#b8b29e] to-[#eee6d2]' },
   { name: 'Campus', description: 'Clean, playful, and made for friends.', colors: 'from-[#cddbc7] via-[#e5efdd] to-[#fcfbf5]' },
 ]
+export const frames = [
+  {
+    id: "classic",
+    name: "Classic Memory",
+    description: "A timeless MemoryStrip style",
+  },
+  {
+    id: "campus",
+    name: "Campus Days",
+    description: "For friends, classmates, and everyday moments",
+  },
+  {
+    id: "mori",
+    name: "Mori Special",
+    description: "A little surprise from Mori",
+  },
+];

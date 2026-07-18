@@ -44,7 +44,11 @@ export function CameraPreview({ photoCount, onFinished }: { photoCount: number; 
         setSeconds(number)
         await new Promise(resolve => window.setTimeout(resolve, 1000))
       }
-      photos.push(takePhoto())
+      await new Promise(resolve => window.setTimeout(resolve, 500))
+
+photos.push(takePhoto())
+
+await new Promise(resolve => window.setTimeout(resolve, 700))
       await new Promise(resolve => window.setTimeout(resolve, 700))
     }
     setState('ready'); onFinished(photos)
@@ -58,7 +62,23 @@ export function CameraPreview({ photoCount, onFinished }: { photoCount: number; 
       <p>{message || 'Connect the webcam before starting the session.'}</p>
       <PrimaryButton onClick={connect}>{state === 'error' ? <><RefreshCcw size={18} /> Try again</> : <><Camera size={18} /> Connect camera</>}</PrimaryButton>
     </div>}
-    {state === 'countdown' && <div className="countdown-overlay"><small>PHOTO {shot} OF {photoCount}</small><strong>{seconds}</strong><span>Smile!</span></div>}
-    {state === 'ready' && <button className="camera-start" onClick={begin}>Start 10-second countdown</button>}
+    {state === 'countdown' && (
+  <div className="countdown-overlay">
+    <small>PHOTO {shot} OF {photoCount}</small>
+    <strong>{seconds}</strong>
+    <span>
+      {seconds > 3 
+        ? "Get ready..."
+        : seconds === 3
+        ? "Find your smile."
+        : seconds === 2
+        ? "Almost there."
+        : "Hold this memory."}
+    </span>
   </div>
+)}
+    <button className="camera-start" onClick={begin}>
+  Start the memory ✨
+</button>
+</div>
 }
